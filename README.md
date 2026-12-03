@@ -26,7 +26,7 @@ Claude runs a 22-section checklist top to bottom, pausing for verification betwe
 - **AWS** — official CLI installer + interactive SSO profile setup (`prod` / `prod-admin` / `dev`).
 - **Git** — a `git up` alias and [`git-mux`](https://github.com/poislagarde/git-mux) for running a command across many repos with per-host SSH multiplexing.
 - **Dotfiles** — Claude Code (`.claude/`), Ghostty, and herdr configs.
-- **Agent guardrails** — a Claude Code and Codex `PreToolUse` hook (`assistants/worktree-guard.py`) refuses `git worktree add` into `/tmp` or `$TMPDIR`, which macOS empties automatically (as does a tmpfs `/tmp` on Linux), and tells the agent to use a persistent directory instead.
+- **Agent guardrails** — a Claude Code and Codex `PreToolUse` hook (`assistants/worktree-guard.py`) refuses `git worktree add` into `/tmp` or `$TMPDIR`, which macOS empties automatically (as does a tmpfs `/tmp` on Linux), and tells the agent to use a persistent directory instead. It also refuses `git worktree remove` of a checkout an open herdr space or pane uses, or of a path it cannot read (a loop variable, xargs), so agents leave space checkouts to the worktree-cleanup plugin.
 - **Omarchy** — the Retro 82 theme, with soft-white terminal and top bar text on dark themes; Ghostty as the default terminal; Omarchy's Quake console (``Super+` ``) opening the default shell at full width and 75% height, bound to the physical key so US International's dead `` ` `` still reaches it; and `Super+Shift+Z` to undo the last move of a window to another workspace, such as a `Super+Shift+1`…`0` slip that pulls the console's window out.
 - **Keyboard (Linux)** — US International dead keys type as on macOS: `'` + `m` gives `'m`, and a dead key accents only the letters macOS accents. On Omarchy, `` ` `` and `~` type immediately; their dead keys move to AltGr, and ñ is AltGr+N. Super and Alt edit text as Cmd and Option do on macOS, in every app ([Omarchy keys](#omarchy-keys)); Caps Lock is a Hyper key that takes over Omarchy's window keys on the arrows.
 
@@ -48,7 +48,7 @@ This list is deliberately non-exhaustive. The authoritative source — exact com
 ├── config-features.toml     # Codex [features].hooks — hooks.json is inert without it
 └── hooks.json               # Codex lifecycle hooks (session tracking, activity, worktree registration and guard)
 assistants/
-├── worktree-guard.py        # Claude Code + Codex PreToolUse hook: refuse worktrees under /tmp or $TMPDIR (symlinked to ~/.shell-setup/)
+├── worktree-guard.py        # Claude Code + Codex PreToolUse hook: refuse worktrees under /tmp or $TMPDIR, and removing ones herdr uses (symlinked to ~/.shell-setup/)
 └── tests/                   # hook-payload regression test for the guard
 ghostty/
 ├── config                   # Ghostty terminal config (quick terminal, splits, NTE)

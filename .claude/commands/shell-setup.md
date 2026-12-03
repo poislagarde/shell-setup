@@ -499,7 +499,7 @@ export PATH="$PATH:$HOME/.local/bin"
 
 Deep-copy this repo's `.claude/` into `~/.claude/` — except this bootstrap command itself (`commands/shell-setup.md`), which is run one-time from this repo (a project-scoped `/shell-setup`) and is never needed as a global command. For `settings.json` specifically, recursively merge so existing keys are preserved and this repo's values win on conflict (everything else is overwritten by this repo's copy; files already in `~/.claude/` that don't exist in the repo are left alone).
 
-The merged `settings.json` includes hooks pointing at `~/.shell-setup/` — `worktree-register.py` for deferred Herdr registration (§18), and `worktree-guard.py`, which refuses `git worktree add` into `/tmp` or `$TMPDIR` (linked below). Complete those symlinks before starting a new assistant session.
+The merged `settings.json` includes hooks pointing at `~/.shell-setup/` — `worktree-register.py` for deferred Herdr registration (§18), and `worktree-guard.py`, which refuses `git worktree add` into `/tmp` or `$TMPDIR` and `git worktree remove` of a checkout an open herdr space uses (linked below). Complete those symlinks before starting a new assistant session.
 
 Run from the root of this repo:
 
